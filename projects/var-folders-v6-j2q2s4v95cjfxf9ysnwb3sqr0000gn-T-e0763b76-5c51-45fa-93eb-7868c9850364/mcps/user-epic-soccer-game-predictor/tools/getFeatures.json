@@ -1,0 +1,42 @@
+{
+  "name": "getFeatures",
+  "description": "Get PRD features for this project with pagination and filtering.\n\nReturns features from the Product Requirements Document with their descriptions, priorities, and status.\nUse pagination to handle large feature lists.\n\nParameters:\n- limit: Number of features to return (default: 20, max: 50)\n- offset: Number of features to skip (default: 0)\n- priority: Optional - filter by priority (low, medium, high)\n- status: Optional - filter by status (draft, review, approved)\n- search: Optional - search features by name or description",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 20
+      },
+      "offset": {
+        "type": "number",
+        "minimum": 0,
+        "default": 0
+      },
+      "priority": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "draft",
+          "review",
+          "approved"
+        ]
+      },
+      "search": {
+        "type": "string",
+        "description": "Search by name or description"
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "updateMemory",
+  "description": "Update an existing memory in the memory bank.\n\nUse this to:\n- Correct or expand on previous memories\n- Update importance as context changes\n- Add new tags for better organization\n- Update content as understanding evolves",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "memoryId": {
+        "type": "string",
+        "description": "The ID of the memory to update"
+      },
+      "content": {
+        "type": "string",
+        "description": "Updated content"
+      },
+      "title": {
+        "type": "string",
+        "description": "Updated title"
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Updated tags (replaces existing)"
+      },
+      "importance": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 5,
+        "description": "Updated importance"
+      },
+      "context": {
+        "type": "string",
+        "description": "Updated context"
+      },
+      "relatedFiles": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Updated related files"
+      },
+      "origin": {
+        "type": "string",
+        "description": "Client origin (e.g., \"cursor\", \"claude-code\")"
+      },
+      "sessionId": {
+        "type": "string",
+        "description": "Agent session ID for traceability"
+      }
+    },
+    "required": [
+      "memoryId"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

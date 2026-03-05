@@ -1,0 +1,51 @@
+{
+  "name": "bulkDeleteMemories",
+  "description": "Bulk soft-delete memories from the memory bank based on filters.\n\nUse this to clean up stale, irrelevant, or outdated memories. At least one filter is required.\nSet confirm=true to proceed with deletion (safety check).\nMemories are soft-deleted (marked as deleted, preserved for audit/recovery).\n\nExamples:\n- Delete all \"context\" memories: { type: \"context\", confirm: true }\n- Delete memories older than 90 days: { olderThanDays: 90, confirm: true }\n- Delete by origin: { origin: \"cursor\", confirm: true }\n- Delete by tags: { tags: [\"deprecated\"], confirm: true }",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "decision",
+          "pattern",
+          "preference",
+          "context",
+          "solution",
+          "learning"
+        ],
+        "description": "Delete all memories of this type"
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Delete memories with any of these tags"
+      },
+      "origin": {
+        "type": "string",
+        "description": "Delete memories from this origin"
+      },
+      "olderThanDays": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Delete memories older than N days"
+      },
+      "confirm": {
+        "type": "boolean",
+        "const": true,
+        "description": "Must be true to confirm deletion (safety check)"
+      },
+      "sessionId": {
+        "type": "string",
+        "description": "Agent session ID for traceability"
+      }
+    },
+    "required": [
+      "confirm"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

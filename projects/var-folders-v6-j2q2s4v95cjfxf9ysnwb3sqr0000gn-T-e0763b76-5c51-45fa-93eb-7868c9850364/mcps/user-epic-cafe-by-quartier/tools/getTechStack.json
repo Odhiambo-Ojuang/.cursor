@@ -1,0 +1,10 @@
+{
+  "name": "getTechStack",
+  "description": "Get the Tech Stack document for this project.\n\nContains technology choices organized by category:\n- Frontend frameworks\n- Backend technologies\n- Databases\n- Infrastructure\n- And more\n\nUse this to understand what technologies are used in this project.",
+  "arguments": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

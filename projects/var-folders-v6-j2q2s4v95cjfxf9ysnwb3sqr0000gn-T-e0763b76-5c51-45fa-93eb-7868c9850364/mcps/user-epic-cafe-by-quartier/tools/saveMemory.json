@@ -1,0 +1,71 @@
+{
+  "name": "saveMemory",
+  "description": "Save a memory to the project's memory bank for future reference.\n\nUse this to persist important information that should be remembered across sessions:\n- **decision**: Architecture/tech decisions and their rationale\n- **pattern**: Code patterns, naming conventions, file structures\n- **preference**: User preferences, coding style, formatting rules\n- **context**: Project context, goals, key relationships\n- **solution**: Problems encountered and how they were solved\n- **learning**: Gotchas, edge cases, important discoveries\n\nTips for effective memories:\n- Be specific and actionable\n- Include the \"why\" not just the \"what\"\n- Tag memories for easy retrieval\n- Set higher importance (4-5) for critical information",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "decision",
+          "pattern",
+          "preference",
+          "context",
+          "solution",
+          "learning"
+        ],
+        "description": "Category of the memory"
+      },
+      "content": {
+        "type": "string",
+        "description": "The memory content - be specific and include rationale"
+      },
+      "title": {
+        "type": "string",
+        "description": "Short title/summary of the memory"
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Tags for categorization (e.g., [\"auth\", \"security\"])"
+      },
+      "importance": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 5,
+        "description": "Importance level 1-5, where 5 is most critical"
+      },
+      "context": {
+        "type": "string",
+        "description": "Additional context about when/why this memory was created"
+      },
+      "relatedFiles": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "File paths related to this memory"
+      },
+      "origin": {
+        "type": "string",
+        "description": "Client origin (e.g., \"cursor\", \"claude-code\", \"windsurf\", \"vscode\")"
+      },
+      "sessionId": {
+        "type": "string",
+        "description": "Agent session ID for traceability across multi-agent setups"
+      },
+      "skipDuplicateCheck": {
+        "type": "boolean",
+        "description": "Skip duplicate detection (default: false). Use when you intentionally want to save a memory that may be similar to an existing one."
+      }
+    },
+    "required": [
+      "type",
+      "content"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

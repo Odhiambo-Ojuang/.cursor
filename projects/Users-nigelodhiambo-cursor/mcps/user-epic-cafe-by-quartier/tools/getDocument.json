@@ -1,0 +1,18 @@
+{
+  "name": "getDocument",
+  "description": "Get a specific document by its ID.\n\nUse this when you know the document ID from getProjectOverview.\n\nParameters:\n- documentId: The ID of the document",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "documentId": {
+        "type": "string",
+        "description": "The ID of the document"
+      }
+    },
+    "required": [
+      "documentId"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

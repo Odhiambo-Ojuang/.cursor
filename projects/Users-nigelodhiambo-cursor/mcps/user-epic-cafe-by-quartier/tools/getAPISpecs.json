@@ -1,0 +1,37 @@
+{
+  "name": "getAPISpecs",
+  "description": "Get API specification endpoints for this project with pagination.\n\nReturns API endpoints with their methods, paths, parameters, and responses.\nUse pagination to handle large API specs.\n\nParameters:\n- limit: Number of endpoints to return (default: 20, max: 50)\n- offset: Number of endpoints to skip (default: 0)\n- tag: Optional - filter endpoints by tag\n- method: Optional - filter by HTTP method (GET, POST, PUT, DELETE, etc.)",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 20
+      },
+      "offset": {
+        "type": "number",
+        "minimum": 0,
+        "default": 0
+      },
+      "tag": {
+        "type": "string"
+      },
+      "method": {
+        "type": "string",
+        "enum": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "HEAD",
+          "OPTIONS"
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

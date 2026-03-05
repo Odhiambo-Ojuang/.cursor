@@ -1,0 +1,8 @@
+{
+  "name": "getMemoryStats",
+  "description": "Get statistics about the project's memory bank.\n\nReturns a breakdown of memories by type, source, origin, and importance distribution.\nUseful for understanding memory bank health and identifying cleanup opportunities.\nNo credits deducted for this operation.",
+  "arguments": {
+    "type": "object",
+    "properties": {}
+  }
+}

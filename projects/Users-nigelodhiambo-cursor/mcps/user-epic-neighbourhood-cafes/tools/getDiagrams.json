@@ -1,0 +1,8 @@
+{
+  "name": "getDiagrams",
+  "description": "Get architecture diagrams for this project.\n\nReturns all diagrams with their Mermaid code and descriptions.\nDiagrams help visualize system architecture, data flow, etc.",
+  "arguments": {
+    "type": "object",
+    "properties": {}
+  }
+}

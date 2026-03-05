@@ -1,0 +1,45 @@
+{
+  "name": "getUserStories",
+  "description": "Get user stories for this project with pagination.\n\nReturns user stories with their status, priority, and acceptance criteria.\nUse pagination to handle large backlogs.\n\nParameters:\n- limit: Number of stories to return (default: 20, max: 50)\n- offset: Number of stories to skip (default: 0)\n- status: Optional - filter by status (backlog, ready, in_progress, review, done)\n- priority: Optional - filter by priority (low, medium, high, critical)\n- featureId: Optional - filter stories by feature ID",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 20
+      },
+      "offset": {
+        "type": "number",
+        "minimum": 0,
+        "default": 0
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "backlog",
+          "ready",
+          "in_progress",
+          "review",
+          "done",
+          "archived"
+        ]
+      },
+      "priority": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ]
+      },
+      "featureId": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

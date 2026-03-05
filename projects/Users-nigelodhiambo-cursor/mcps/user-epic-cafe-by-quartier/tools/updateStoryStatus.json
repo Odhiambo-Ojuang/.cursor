@@ -1,0 +1,29 @@
+{
+  "name": "updateStoryStatus",
+  "description": "Update the status of a user story.\n\nUse this to mark stories as in_progress when you start working on them,\nor as done when you complete them.\n\nParameters:\n- storyId: The story ID (e.g., \"US-001\") or record ID\n- status: New status (backlog, ready, in_progress, review, done)",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "storyId": {
+        "type": "string",
+        "description": "Story ID (e.g., \"US-001\") or record ID"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "backlog",
+          "ready",
+          "in_progress",
+          "review",
+          "done"
+        ]
+      }
+    },
+    "required": [
+      "storyId",
+      "status"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

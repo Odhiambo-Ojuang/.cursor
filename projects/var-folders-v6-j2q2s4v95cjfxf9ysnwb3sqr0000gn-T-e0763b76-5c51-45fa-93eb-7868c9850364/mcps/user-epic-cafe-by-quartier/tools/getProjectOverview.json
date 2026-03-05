@@ -1,0 +1,10 @@
+{
+  "name": "getProjectOverview",
+  "description": "Get an overview of the project including basic info and list of all available documents.\n\nUSE THIS FIRST to understand what documents are available in the project.\n\nReturns:\n- Project name and description\n- List of all documents with their types and IDs\n- Summary of available data (entities, endpoints, stories count)",
+  "arguments": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

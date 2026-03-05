@@ -1,0 +1,72 @@
+{
+  "name": "getMemories",
+  "description": "Retrieve memories from the project's memory bank.\n\nUse this to recall previously stored information:\n- Filter by type to get specific categories (decisions, patterns, etc.)\n- Filter by tags for topic-specific memories\n- Search by query to find relevant memories\n- Sort by importance or recency\n\nAlways check memories at the start of a session to maintain context.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "decision",
+          "pattern",
+          "preference",
+          "context",
+          "solution",
+          "learning"
+        ],
+        "description": "Filter by memory type"
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Filter by tags (matches any)"
+      },
+      "query": {
+        "type": "string",
+        "description": "Search query to find relevant memories"
+      },
+      "importance": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 5,
+        "description": "Minimum importance level"
+      },
+      "origin": {
+        "type": "string",
+        "description": "Filter by client origin (e.g., \"cursor\", \"claude-code\")"
+      },
+      "limit": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 50,
+        "description": "Number of memories to return (default: 20, max: 50)"
+      },
+      "offset": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Number of memories to skip for pagination"
+      },
+      "sortBy": {
+        "type": "string",
+        "enum": [
+          "importance",
+          "createdAt",
+          "updatedAt"
+        ],
+        "description": "Sort field (default: updatedAt)"
+      },
+      "sortOrder": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "description": "Sort order (default: desc)"
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

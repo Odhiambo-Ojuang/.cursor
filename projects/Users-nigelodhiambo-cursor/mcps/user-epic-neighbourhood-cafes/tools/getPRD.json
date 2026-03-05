@@ -1,0 +1,23 @@
+{
+  "name": "getPRD",
+  "description": "Get the Product Requirements Document (PRD) for this project.\n\nThe PRD contains:\n- Project name and overview\n- Features summary (use getFeatures for full feature list with pagination)\n- Requirements and constraints\n\nUse this to understand what the project is about and what features are planned.\nFor detailed feature information, use the getFeatures tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "includeFeatures": {
+        "type": "boolean",
+        "default": true,
+        "description": "Include feature summary (default: true)"
+      },
+      "featureLimit": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 20,
+        "default": 10,
+        "description": "Max features to include (default: 10)"
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

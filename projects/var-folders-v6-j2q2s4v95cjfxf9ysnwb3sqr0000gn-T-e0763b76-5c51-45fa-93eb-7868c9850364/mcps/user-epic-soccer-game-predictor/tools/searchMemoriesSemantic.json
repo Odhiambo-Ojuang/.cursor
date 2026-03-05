@@ -1,0 +1,49 @@
+{
+  "name": "searchMemoriesSemantic",
+  "description": "Search memories using semantic similarity (vector search).\n\nUnlike keyword search (getMemories), this finds memories based on meaning:\n- \"How do we handle authentication?\" finds memories about auth even if they don't contain that exact word\n- \"What's our database setup?\" finds memories about data models, schemas, storage\n- More intelligent matching based on concepts, not just keywords\n\nBest for:\n- Finding related context when you're not sure of exact terminology\n- Discovering connections between memories\n- Answering \"how\" and \"what\" questions about the project\n\nUse getMemories for:\n- Exact keyword matching\n- Filtering by type, tags, or importance\n- Browsing all memories",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Natural language query - describe what you're looking for"
+      },
+      "topK": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 20,
+        "description": "Number of results to return (default: 5)"
+      },
+      "minSimilarity": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Minimum similarity threshold 0-1 (default: 0.7)"
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "decision",
+          "pattern",
+          "preference",
+          "context",
+          "solution",
+          "learning"
+        ],
+        "description": "Filter results by memory type"
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Filter results by tags"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}
